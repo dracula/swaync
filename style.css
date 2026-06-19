@@ -40,7 +40,9 @@
   --radius: 12px;
   --radius-card: 11px;
   --stripe: 4px;                            /* urgency stripe width */
+  --stripe-critical: 5px;                   /* critical stripe, a touch thicker for weight */
   --elev: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --critical-red: #ff6e6e;                  /* AA-readable red type for critical title + time (5.00:1) */
   --hover-transition: background 0.15s ease-in-out;
 
   /* swaync still reads a few of its own vars; keep them mapped. */
@@ -126,11 +128,34 @@ blankwindow,
   box-shadow: inset var(--stripe) 0 0 0 var(--comment), var(--elev);
 }
 
+/* Critical: clean --card surface (so body text stays crisp — no wash, no mud).
+   Urgency lives at the card EDGE: a thicker red stripe, a near-opaque red ring,
+   and a soft red glow — none of which ever sit under text — plus red title/time. */
 .notification-row .notification-background .notification.critical {
   box-shadow:
-    inset var(--stripe) 0 0 0 var(--red),
-    inset 0 0 0 400px rgba(255, 85, 85, 0.05),
+    inset var(--stripe-critical) 0 0 0 var(--red),
+    0 0 0 1px rgba(255, 85, 85, 0.85),
+    0 0 13px 1px rgba(255, 85, 85, 0.26),
     var(--elev);
+}
+
+/* Hover intensifies the ring + glow so they still read on the lighter card-hover. */
+.notification-row .notification-background .notification.critical:hover {
+  box-shadow:
+    inset var(--stripe-critical) 0 0 0 var(--red),
+    0 0 0 1px rgba(255, 85, 85, 0.92),
+    0 0 15px 1px rgba(255, 85, 85, 0.32),
+    var(--elev);
+}
+
+/* Critical type signals: title + timestamp glow red; body stays high-contrast gray. */
+.notification.critical .notification-content .text-box .summary {
+  color: var(--critical-red);
+}
+
+.notification.critical .notification-content .text-box .time {
+  color: var(--critical-red);
+  font-weight: 700;
 }
 
 /* The big clickable area (icon + text) */
